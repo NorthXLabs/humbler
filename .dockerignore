@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!runner.py
+!service.py
+!dashboard/
+!dashboard/*
+!assets/
+!assets/humbler-header.png

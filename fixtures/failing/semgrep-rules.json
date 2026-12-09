@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "id": "avoid-full-event-logging",
+      "languages": ["javascript"],
+      "severity": "WARNING",
+      "message": "Avoid logging the entire input event. Log only the fields needed for diagnostics.",
+      "pattern": "console.log(event)"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+dist/
+coverage/
+.agent-assurance/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

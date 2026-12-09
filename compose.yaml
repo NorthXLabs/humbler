@@ -1,0 +1,63 @@
+services:
+  scanner:
+    image: ${ASSURANCE_IMAGE:-northx-agent-assurance:dev}
+    build: .
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - type: bind
+        source: ${ASSURANCE_WORKSPACE:-./fixtures/failing}
+        target: /workspace
+        read_only: true
+        bind:
+          create_host_path: false
+  scan-api:
+    image: ${ASSURANCE_IMAGE:-northx-agent-assurance:dev}
+    build: .
+    entrypoint: ["python", "/opt/agent-assurance/service.py"]
+    command: ["api"]
+    read_only: true
+    init: true
+    depends_on:
+      - scan-worker
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; from http.client import HTTPConnection; connection = HTTPConnection('127.0.0.1', 8080, timeout=2); connection.request('GET', '/runs', headers={'Authorization': 'Bearer ' + os.environ['ASSURANCE_TOKEN']}); raise SystemExit(connection.getresponse().status != 200)"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    ports:
+      - "127.0.0.1:${ASSURANCE_PORT:-8787}:8080"
+    environment:
+      ASSURANCE_TOKEN: ${ASSURANCE_TOKEN:-}
+      ASSURANCE_PROJECT_ID: ${ASSURANCE_PROJECT_ID:-local-project}
+      ASSURANCE_CHECKOUT_ID: ${ASSURANCE_CHECKOUT_ID:-local-checkout}
+    volumes:
+      - run-history:/data
+
+  scan-worker:
+    image: ${ASSURANCE_IMAGE:-northx-agent-assurance:dev}
+    build: .
+    entrypoint: ["python", "/opt/agent-assurance/service.py"]
+    command: ["worker"]
+    network_mode: none
+    read_only: true
+    init: true
+    tmpfs:
+      - /tmp
+    environment:
+      ASSURANCE_PROJECT_ID: ${ASSURANCE_PROJECT_ID:-local-project}
+      ASSURANCE_CHECKOUT_ID: ${ASSURANCE_CHECKOUT_ID:-local-checkout}
+      ASSURANCE_POLICY: ${ASSURANCE_POLICY:-}
+    volumes:
+      - type: bind
+        source: ${ASSURANCE_WORKSPACE:-./fixtures/failing}
+        target: /workspace
+        read_only: true
+        bind:
+          create_host_path: false
+      - run-history:/data
+
+volumes:
+  run-history:

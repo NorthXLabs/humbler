@@ -1,0 +1,35 @@
+{
+  "name": "@northxlabs/humbler",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Run the NorthX Labs agent-assurance scanner on a local checkout.",
+  "license": "AGPL-3.0-only",
+  "bin": {
+    "humbler": "bin/humbler.mjs",
+    "scanner": "bin/scanner.mjs",
+    "assurance": "bin/assurance.mjs"
+  },
+  "files": [
+    "bin/humbler.mjs",
+    "bin/init.mjs",
+    "bin/scanner.mjs",
+    "bin/assurance.mjs",
+    "bin/review.mjs",
+    "compose.yaml",
+    "bin/image.mjs",
+    "Dockerfile",
+    ".dockerignore",
+    "runner.py",
+    "service.py",
+    "dashboard/",
+    "assets/humbler-header.png",
+    "assets/humbler-header-v2.png"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@strands-agents/sdk": "1.24.0",
+    "openai": "6.45.0"
+  }
+}

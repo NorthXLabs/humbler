@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Humbler · NorthX Labs</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script type="module" src="/assets/dashboard.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="https://github.com/NorthXLabs/humbler" target="_blank" rel="noopener noreferrer" aria-label="Humbler on GitHub (opens in a new tab)">
+      <span class="brand-mark"><img src="/assets/humbler-header.png" alt="" width="2172" height="724"></span>
+      <span class="brand-text"><strong>Humbler</strong><span>NorthX Labs</span></span>
+    </a>
+    <div class="bar-end">
+      <span id="connection" class="connection"><span class="light" aria-hidden="true"></span>Local API</span>
+      <button id="theme" class="subtle" type="button">Light mode</button>
+      <button id="disconnect" class="subtle" type="button" hidden>Disconnect</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="connect" id="connect">
+      <div class="connect-inner">
+        <h1>Connect to server</h1>
+        <p>Enter the local token you set when starting the scan API.</p>
+        <form id="connect-form">
+          <label for="token">Local API token</label>
+          <input id="token" type="password" autocomplete="off" required spellcheck="false">
+          <button class="primary" type="submit" id="connect-submit">Connect <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="connect-error" class="message" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <div id="app" hidden>
+      <section class="hero">
+        <div class="hero-content">
+          <div class="workspace"><span class="light" aria-hidden="true"></span><span id="workspace-label">Local workspace</span></div>
+          <h1>Scans</h1>
+        </div>
+        <div class="hero-action">
+          <button id="scan" class="primary" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path id="scan-icon" d="M5 3.4 12 8l-7 4.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+            <span id="scan-label">Run scan</span>
+          </button>
+          <span>Scans the saved checkout</span>
+        </div>
+      </section>
+
+      <p id="notice" class="message" role="status" hidden></p>
+
+      <dl class="metrics" aria-label="Scan summary">
+        <div><dt>Latest run</dt><dd id="metric-status">No runs</dd></div>
+        <div><dt>Findings in latest run</dt><dd id="metric-findings" class="numeric">—</dd></div>
+        <div><dt>Recent runs</dt><dd id="metric-runs" class="numeric">0</dd></div>
+      </dl>
+
+      <div class="board">
+        <section class="panel history" aria-labelledby="history-heading">
+          <div class="panel-head"><h2 id="history-heading">Run history</h2></div>
+          <div class="filters" aria-label="Filter run history">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="findings" aria-pressed="false">Findings</button>
+            <button type="button" data-filter="passed" aria-pressed="false">Passed</button>
+          </div>
+          <ol id="runs" class="runs"></ol>
+          <p id="history-empty" class="empty">Your runs will appear here.</p>
+        </section>
+        <section class="panel evidence" aria-labelledby="evidence-heading">
+          <div class="panel-head">
+            <h2 id="evidence-heading">Run evidence</h2>
+            <button class="subtle compact" id="copy" type="button" disabled>Copy JSON</button>
+          </div>
+          <div id="details" class="details"><p class="empty">Start a scan or select a result to see what was checked.</p></div>
+        </section>
+      </div>
+      <footer class="footer"><span>Source is mounted read-only.</span><span>Semgrep · Checkov</span></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "semgrep": {
+    "root": "app",
+    "extensions": [".js"],
+    "rules": "semgrep-rules.json"
+  },
+  "checkov": {
+    "root": "infra",
+    "rules": ["CKV_AWS_21"]
+  }
+}

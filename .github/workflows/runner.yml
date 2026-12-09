@@ -1,0 +1,29 @@
+name: Runner fixtures
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: docker build -t northx-agent-assurance:dev .
+      - run: bash scripts/verify-runner.sh "$RUNNER_TEMP/assurance-reports"
+      - run: bash scripts/verify-npm.sh
+      - run: python3 scripts/verify-local-api.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runner-reports
+          path: ${{ runner.temp }}/assurance-reports/*.json
